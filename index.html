@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Velora" />
+  <title>Velora Cleaning — Փափուկ կահույքի և գորգերի քիմմաքրում</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --whatsapp: #25D366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 80px; }
+    
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; }
+    .logo span { color: #5eead4; }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #fff; color: var(--primary); }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+
+    /* Install App Banner */
+    #installBanner {
+      display: none;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #installBtn {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Promo Card */
+    .promo-card {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+    }
+    .promo-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .promo-card h2 { font-size: 1.25rem; margin-bottom: 8px; }
+    .promo-card p { font-size: 0.95rem; color: #e2e8f0; margin-bottom: 14px; }
+    .promo-btn {
+      background: #fff;
+      color: var(--primary-dark);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Section */
+    .section-title { font-size: 1.15rem; font-weight: 700; margin: 20px 0 12px; }
+
+    /* Price & Calculator Card */
+    .calc-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .service-row:last-child { border-bottom: none; }
+    .service-info h4 { font-size: 1rem; font-weight: 600; }
+    .service-info span { font-size: 0.85rem; color: var(--primary); font-weight: 600; }
+
+    .counter { display: flex; align-items: center; gap: 10px; }
+    .counter button {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .counter span { min-width: 24px; text-align: center; font-weight: 700; }
+
+    /* Total Box */
+    .total-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .total-label { font-size: 0.95rem; color: var(--muted); }
+    .total-price { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+
+    /* Order Form */
+    .order-form {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 16px;
+      border: 1px solid var(--border);
+    }
+    .input-group { margin-bottom: 12px; }
+    .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .whatsapp-btn {
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+    .note { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VELORA <span>CLEANING</span></div>
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('hy')">HY</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- PWA Install Prompt -->
+  <div id="installBanner">
+    <span id="t-install-text" style="font-size:0.85rem;">Ներբեռնեք Velora հավելվածը հեռախոսի մեջ</span>
+    <button id="installBtn">Տեղադրել</button>
+  </div>
+
+  <!-- New Year Promo -->
+  <div class="promo-card">
+    <div class="promo-badge" id="t-promo-badge">🎄 ԱՄԱՆՈՐՅԱ ՀԱՏՈՒԿ ԱՌԱՋԱՐԿ</div>
+    <h2 id="t-promo-title">Բազմոց + 2 Բազկաթոռ = ՆՎԵՐ</h2>
+    <p id="t-promo-desc">Պատվիրեք բազմոցի և 2 բազկաթոռի քիմմաքրում և ստացեք մինչև 4 աթոռի կամ 1 գորգի (մինչև 4 քմ) մաքրում ԱՆՎՃԱՐ։</p>
+    <button class="promo-btn" id="t-promo-btn" onclick="applyPromo()">Ընտրել Ամանորյա Փաթեթը (18,000 դր.)</button>
+  </div>
+
+  <!-- Calculator -->
+  <h3 class="section-title" id="t-calc-title">Ծառայություններ և Գների Հաշվիչ</h3>
+  <div class="calc-card">
+    <div class="service-row">
+      <div class="service-info">
+        <h4 id="t-s-sofa">Բազմոց</h4>
+        <span id="t-p-sofa">10,000 դր.</span>
+      </div>
+      <div class="counter">
+        <button onclick="updateQty('sofa', -1)">-</button>
+        <span id="qty-sofa">0</span>
+        <button onclick="updateQty('sofa', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-info">
+        <h4 id="t-s-armchair">Բազկաթոռ</h4>
+        <span id="t-p-armchair">4,000 դր.</span>
+      </div>
+      <div class="counter">
+        <button onclick="updateQty('armchair', -1)">-</button>
+        <span id="qty-armchair">0</span>
+        <button onclick="updateQty('armchair', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-info">
+        <h4 id="t-s-chair">Աթոռ</h4>
+        <span id="t-p-chair">700 – 1,000 դր.</span>
+      </div>
+      <div class="counter">
+        <button onclick="updateQty('chair', -1)">-</button>
+        <span id="qty-chair">0</span>
+        <button onclick="updateQty('chair', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-info">
+        <h4 id="t-s-mattress">Ներքնակ</h4>
+        <span id="t-p-mattress">սկսած 6,000 դր.-ից</span>
+      </div>
+      <div class="counter">
+        <button onclick="updateQty('mattress', -1)">-</button>
+        <span id="qty-mattress">0</span>
+        <button onclick="updateQty('mattress', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-info">
+        <h4 id="t-s-carpet">Գորգ (քառ. մետր)</h4>
+        <span id="t-p-carpet">1,000 – 1,200 դր. / քմ</span>
+      </div>
+      <div class="counter">
+        <button onclick="updateQty('carpet', -1)">-</button>
+        <span id="qty-carpet">0</span>
+        <button onclick="updateQty('carpet', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="total-box">
+      <span class="total-label" id="t-total-label">Մոտավոր արժեքը՝</span>
+      <span class="total-price" id="total-display">0 դր.</span>
+    </div>
+  </div>
+
+  <!-- Order Details -->
+  <div class="order-form">
+    <div class="input-group">
+      <label id="t-lbl-address">Հասցե (Երևան և մարզեր)</label>
+      <input type="text" id="inp-address" placeholder="Օր.՝ Կոմիտաս 15" />
+    </div>
+    <div class="input-group">
+      <label id="t-lbl-phone">Ձեր հեռախոսահամարը</label>
+      <input type="tel" id="inp-phone" placeholder="09X XX XX XX" />
+    </div>
+    <button class="whatsapp-btn" onclick="sendWhatsApp()">
+      <span id="t-wa-btn">Պատվիրել WhatsApp-ով</span>
+    </button>
+    <p class="note" id="t-note">Աշխատում ենք Երևանում և հարակից մարզերում</p>
+  </div>
+</div>
+
+<script>
+  const PHONE = "37477715166";
+  let currentLang = 'hy';
+  let promoApplied = false;
+
+  const qty = { sofa: 0, armchair: 0, chair: 0, mattress: 0, carpet: 0 };
+  const minPrices = { sofa: 10000, armchair: 4000, chair: 700, mattress: 6000, carpet: 1000 };
+  const maxPrices = { sofa: 10000, armchair: 4000, chair: 1000, mattress: 6000, carpet: 1200 };
+
+  const i18n = {
+    hy: {
+      installText: "Ներբեռնեք Velora հավելվածը հեռախոսի մեջ",
+      installBtn: "Տեղադրել",
+      promoBadge: "🎄 ԱՄԱՆՈՐՅԱ ՀԱՏՈՒԿ ԱՌԱՋԱՐԿ",
+      promoTitle: "Բազմոց + 2 Բազկաթոռ = ՆՎԵՐ",
+      promoDesc: "Պատվիրեք բազմոցի և 2 բազկաթոռի քիմմաքրում և ստացեք մինչև 4 աթոռի կամ 1 գորգի (մինչև 4 քմ) մաքրում ԱՆՎՃԱՐ։",
+      promoBtn: "Ընտրել Ամանորյա Փաթեթը (18,000 դր.)",
+      calcTitle: "Ծառայություններ և Գների Հաշվիչ",
+      sofa: "Բազմոց", pSofa: "10,000 դր.",
+      armchair: "Բազկաթոռ", pArmchair: "4,000 դր.",
+      chair: "Աթոռ", pChair: "700 – 1,000 դր.",
+      mattress: "Ներքնակ", pMattress: "սկսած 6,000 դր.-ից",
+      carpet: "Գորգ (քառ. մետր)", pCarpet: "1,000 – 1,200 դր. / քմ",
+      totalLabel: "Մոտավոր արժեքը՝",
+      lblAddress: "Հասցե (Երևան և մարզեր)",
+      lblPhone: "Ձեր հեռախոսահամարը",
+      waBtn: "Պատվիրել WhatsApp-ով",
+      note: "Աշխատում ենք Երևանում և հարակից մարզերում",
+      currency: "դր.",
+      from: "սկսած "
+    },
+    ru: {
+      installText: "Установите приложение Velora на телефон",
+      installBtn: "Установить",
+      promoBadge: "🎄 НОВОГОДНЕЕ СПЕЦПРЕДЛОЖЕНИЕ",
+      promoTitle: "Диван + 2 Кресла = ПОДАРОК",
+      promoDesc: "Закажите химчистку дивана и 2 кресел и получите чистку до 4 стульев или 1 ковра (до 4 кв.м) БЕСПЛАТНО.",
+      promoBtn: "Выбрать Новогодний Пакет (18,000 драм)",
+      calcTitle: "Услуги и Калькулятор Цен",
+      sofa: "Диван", pSofa: "10,000 драм",
+      armchair: "Кресло", pArmchair: "4,000 драм",
+      chair: "Стул", pChair: "700 – 1,000 драм",
+      mattress: "Матрас", pMattress: "от 6,000 драм",
+      carpet: "Ковер (кв. метр)", pCarpet: "1,000 – 1,200 драм / кв.м",
+      totalLabel: "Примерная стоимость:",
+      lblAddress: "Адрес (Ереван и регионы)",
+      lblPhone: "Ваш номер телефона",
+      waBtn: "Заказать через WhatsApp",
+      note: "Работаем в Ереване и близлежащих регионах",
+      currency: "драм",
+      from: "от "
+    },
+    en: {
+      installText: "Install Velora App on your phone",
+      installBtn: "Install",
+      promoBadge: "🎄 NEW YEAR SPECIAL OFFER",
+      promoTitle: "Sofa + 2 Armchairs = FREE GIFT",
+      promoDesc: "Order dry cleaning for a sofa and 2 armchairs and get cleaning for up to 4 chairs or 1 carpet (up to 4 sq.m) FREE.",
+      promoBtn: "Select New Year Package (18,000 AMD)",
+      calcTitle: "Services & Price Calculator",
+      sofa: "Sofa", pSofa: "10,000 AMD",
+      armchair: "Armchair", pArmchair: "4,000 AMD",
+      chair: "Chair", pChair: "700 – 1,000 AMD",
+      mattress: "Mattress", pMattress: "from 6,000 AMD",
+      carpet: "Carpet (sq. meter)", pCarpet: "1,000 – 1,200 AMD / sq.m",
+      totalLabel: "Estimated Total:",
+      lblAddress: "Address (Yerevan & Regions)",
+      lblPhone: "Your Phone Number",
+      waBtn: "Order via WhatsApp",
+      note: "Serving Yerevan and surrounding regions",
+      currency: "AMD",
+      from: "from "
+    }
+  };
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+    });
+    const t = i18n[lang];
+    document.getElementById('t-install-text').textContent = t.installText;
+    document.getElementById('installBtn').textContent = t.installBtn;
+    document.getElementById('t-promo-badge').textContent = t.promoBadge;
+    document.getElementById('t-promo-title').textContent = t.promoTitle;
+    document.getElementById('t-promo-desc').textContent = t.promoDesc;
+    document.getElementById('t-promo-btn').textContent = t.promoBtn;
+    document.getElementById('t-calc-title').textContent = t.calcTitle;
+    document.getElementById('t-s-sofa').textContent = t.sofa;
+    document.getElementById('t-p-sofa').textContent = t.pSofa;
+    document.getElementById('t-s-armchair').textContent = t.armchair;
+    document.getElementById('t-p-armchair').textContent = t.pArmchair;
+    document.getElementById('t-s-chair').textContent = t.chair;
+    document.getElementById('t-p-chair').textContent = t.pChair;
+    document.getElementById('t-s-mattress').textContent = t.mattress;
+    document.getElementById('t-p-mattress').textContent = t.pMattress;
+    document.getElementById('t-s-carpet').textContent = t.carpet;
+    document.getElementById('t-p-carpet').textContent = t.pCarpet;
+    document.getElementById('t-total-label').textContent = t.totalLabel;
+    document.getElementById('t-lbl-address').textContent = t.lblAddress;
+    document.getElementById('t-lbl-phone').textContent = t.lblPhone;
+    document.getElementById('t-wa-btn').textContent = t.waBtn;
+    document.getElementById('t-note').textContent = t.note;
+    calculate();
+  }
+
+  function updateQty(item, delta) {
+    promoApplied = false;
+    qty[item] = Math.max(0, qty[item] + delta);
+    document.getElementById('qty-' + item).textContent = qty[item];
+    calculate();
+  }
+
+  function applyPromo() {
+    promoApplied = true;
+    qty.sofa = 1;
+    qty.armchair = 2;
+    qty.chair = 0;
+    qty.mattress = 0;
+    qty.carpet = 0;
+    Object.keys(qty).forEach(k => document.getElementById('qty-' + k).textContent = qty[k]);
+    calculate();
+    document.getElementById('inp-address').focus();
+  }
+
+  function calculate() {
+    const t = i18n[currentLang];
+    if (promoApplied) {
+      document.getElementById('total-display').textContent = `18,000 ${t.currency} (+ ՆՎԵՐ)`;
+      return;
+    }
+    let minSum = 0;
+    let maxSum = 0;
+    for (let k in qty) {
+      minSum += qty[k] * minPrices[k];
+      maxSum += qty[k] * maxPrices[k];
+    }
+    if (minSum === 0) {
+      document.getElementById('total-display').textContent = `0 ${t.currency}`;
+    } else if (minSum === maxSum && qty.mattress === 0) {
+      document.getElementById('total-display').textContent = `${minSum.toLocaleString()} ${t.currency}`;
+    } else if (qty.mattress > 0 && minSum === maxSum) {
+      document.getElementById('total-display').textContent = `${t.from}${minSum.toLocaleString()} ${t.currency}`;
+    } else {
+      document.getElementById('total-display').textContent = `${minSum.toLocaleString()} – ${maxSum.toLocaleString()} ${t.currency}`;
+    }
+  }
+
+  function sendWhatsApp() {
+    const address = document.getElementById('inp-address').value.trim();
+    const clientPhone = document.getElementById('inp-phone').value.trim();
+    const totalText = document.getElementById('total-display').textContent;
+
+    let lines = ["Բարև Ձեզ, Velora Cleaning! Ուզում եմ պատվիրել քիմմաքրում."];
+    if (promoApplied) {
+      lines.push("🎄 Ամանորյա փաթեթ՝ Բազմոց + 2 Բազկաթոռ + ԱՆՎՃԱՐ նվեր (մինչև 4 աթոռ կամ գորգ մինչև 4 քմ)");
+    } else {
+      if (qty.sofa > 0) lines.push(`• Բազմոց: ${qty.sofa} հատ`);
+      if (qty.armchair > 0) lines.push(`• Բազկաթոռ: ${qty.armchair} հատ`);
+      if (qty.chair > 0) lines.push(`• Աթոռ: ${qty.chair} հատ`);
+      if (qty.mattress > 0) lines.push(`• Ներքնակ: ${qty.mattress} հատ`);
+      if (qty.carpet > 0) lines.push(`• Գորգ: ${qty.carpet} քմ`);
+    }
+    lines.push(`💰 Արժեքը՝ ${totalText}`);
+    if (address) lines.push(`📍 Հասցե՝ ${address}`);
+    if (clientPhone) lines.push(`📞 Հեռախոս՝ ${clientPhone}`);
+
+    const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, '_blank');
+  }
+
+  // PWA Service Worker & Install Prompt
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+  }
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('installBanner').style.display = 'flex';
+  });
+  document.getElementById('installBtn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBanner').style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>
