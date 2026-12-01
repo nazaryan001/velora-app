@@ -13,46 +13,49 @@
     :root {
       --primary: #0f766e;
       --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
       --accent: #f59e0b;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #64748b;
+      --muted: #475569;
       --border: #e2e8f0;
       --whatsapp: #25D366;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 80px; }
-    
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 90px; }
+
     /* Header */
     header {
-      background: var(--primary);
+      background: rgba(15, 118, 110, 0.96);
+      backdrop-filter: blur(10px);
       color: #fff;
-      padding: 16px 20px;
+      padding: 14px 18px;
       position: sticky;
       top: 0;
       z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
     }
-    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; }
+    .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.6px; display: flex; align-items: center; gap: 6px; }
     .logo span { color: #5eead4; }
-    .lang-switch { display: flex; gap: 6px; }
+    .lang-switch { display: flex; gap: 5px; }
     .lang-btn {
-      background: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.16);
       border: 1px solid rgba(255,255,255,0.3);
       color: #fff;
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
     }
-    .lang-btn.active { background: #fff; color: var(--primary); }
+    .lang-btn.active { background: #fff; color: var(--primary-dark); }
 
-    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 16px; }
 
     /* Install App Banner */
     #installBanner {
@@ -60,143 +63,293 @@
       background: #0f172a;
       color: #fff;
       padding: 12px 16px;
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 16px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
     }
     #installBtn {
       background: var(--accent);
-      color: #000;
+      color: #0f172a;
       border: none;
       padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.85rem;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    /* Promo Card */
-    .promo-card {
-      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(145deg, #0f766e 0%, #134e4a 60%, #0f172a 100%);
       color: #fff;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+      border-radius: 22px;
+      padding: 26px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.22);
     }
-    .promo-badge {
+    .hero-tag {
       display: inline-block;
-      background: var(--accent);
-      color: #000;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 10px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #99f6e4;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
       border-radius: 20px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
+      margin-bottom: 12px;
     }
-    .promo-card h2 { font-size: 1.25rem; margin-bottom: 8px; }
-    .promo-card p { font-size: 0.95rem; color: #e2e8f0; margin-bottom: 14px; }
-    .promo-btn {
+    .hero h1 { font-size: 1.65rem; line-height: 1.25; font-weight: 800; margin-bottom: 10px; }
+    .hero p { font-size: 0.96rem; color: #e2e8f0; margin-bottom: 18px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary-light {
       background: #fff;
       color: var(--primary-dark);
       border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      min-width: 150px;
+    }
+    .btn-outline-light {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 12px 18px;
+      border-radius: 12px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    /* New Year Promo Banner */
+    .promo-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      color: #1e293b;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.14);
+    }
+    .promo-badge {
+      display: inline-block;
+      background: #d97706;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+    .promo-card h2 { font-size: 1.28rem; color: #0f172a; font-weight: 800; margin-bottom: 8px; }
+    .promo-card p { font-size: 0.94rem; color: #334155; margin-bottom: 14px; }
+    .promo-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
       cursor: pointer;
       width: 100%;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
     }
 
-    /* Section */
-    .section-title { font-size: 1.15rem; font-weight: 700; margin: 20px 0 12px; }
+    /* Section Headings */
+    .section-header { margin: 24px 0 12px; }
+    .section-title { font-size: 1.22rem; font-weight: 800; color: #0f172a; }
+    .section-sub { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
 
-    /* Price & Calculator Card */
-    .calc-card {
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .service-box {
       background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
-      border: 1px solid var(--border);
       box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
-    .service-row {
+    .service-icon { font-size: 1.5rem; margin-bottom: 6px; }
+    .service-box h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+    .service-price { font-size: 0.95rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .service-box p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Features / Why Velora */
+    .features-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .feature-item { display: flex; gap: 10px; align-items: flex-start; }
+    .feature-dot {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+    .feature-item h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 2px; }
+    .feature-item p { font-size: 0.82rem; color: var(--muted); }
+
+    /* Steps */
+    .steps-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .step-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-row:last-child { border-bottom: none; }
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .step-row div strong { display: block; font-size: 0.93rem; }
+    .step-row div span { font-size: 0.83rem; color: var(--muted); }
+
+    /* Calculator Card */
+    .calc-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+    .calc-item-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 0;
+      padding: 13px 0;
       border-bottom: 1px solid var(--border);
     }
-    .service-row:last-child { border-bottom: none; }
-    .service-info h4 { font-size: 1rem; font-weight: 600; }
-    .service-info span { font-size: 0.85rem; color: var(--primary); font-weight: 600; }
+    .calc-item-row:last-child { border-bottom: none; }
+    .calc-info h4 { font-size: 1rem; font-weight: 700; }
+    .calc-info span { font-size: 0.86rem; color: var(--primary); font-weight: 700; }
 
     .counter { display: flex; align-items: center; gap: 10px; }
     .counter button {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 1.1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 1.15rem;
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
     }
-    .counter span { min-width: 24px; text-align: center; font-weight: 700; }
+    .counter span { min-width: 26px; text-align: center; font-weight: 800; font-size: 1rem; }
 
-    /* Total Box */
     .total-box {
-      margin-top: 16px;
+      margin-top: 14px;
       padding-top: 16px;
-      border-top: 2px dashed var(--border);
+      border-top: 2px dashed #cbd5e1;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
-    .total-label { font-size: 0.95rem; color: var(--muted); }
-    .total-price { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .total-label { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+    .total-price { font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); text-align: right; }
 
     /* Order Form */
     .order-form {
       background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 20px;
+      padding: 18px;
       margin-top: 16px;
       border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
     }
-    .input-group { margin-bottom: 12px; }
-    .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    .input-group { margin-bottom: 13px; }
+    .input-group label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 5px; color: #334155; }
     .input-group input {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
       font-size: 0.95rem;
+      background: #f8fafc;
     }
+    .input-group input:focus { outline: none; border-color: var(--primary); background: #fff; }
 
     .whatsapp-btn {
       background: var(--whatsapp);
       color: #fff;
       border: none;
       width: 100%;
-      padding: 14px;
-      border-radius: 12px;
+      padding: 15px;
+      border-radius: 13px;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 8px;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+      margin-top: 6px;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
     }
-    .note { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 10px; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--text); }
   </style>
 </head>
 <body>
@@ -211,104 +364,228 @@
 </header>
 
 <div class="container">
-  <!-- PWA Install Prompt -->
+  <!-- Install App Prompt -->
   <div id="installBanner">
-    <span id="t-install-text" style="font-size:0.85rem;">Ներբեռնեք Velora հավելվածը հեռախոսի մեջ</span>
+    <span id="t-install-text" style="font-size:0.85rem; font-weight:600;">Ավելացրեք Velora հավելվածը էկրանին</span>
     <button id="installBtn">Տեղադրել</button>
   </div>
 
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-tag" id="t-hero-tag">✦ Երևան և հարակից մարզեր</div>
+    <h1 id="t-hero-title">Փափուկ կահույքի և գորգերի խորքային քիմմաքրում՝ ձեր տանը</h1>
+    <p id="t-hero-desc">Հեռացնում ենք բարդ հետքերը, տհաճ հոտերն ու փոշու տզերը՝ պահպանելով կտորի գույնն ու փափկությունը։ Պրոֆեսիոնալ սարքավորումներ և անվտանգ միջոցներ։</p>
+    <div class="hero-actions">
+      <a href="#calculator-section" class="btn-primary-light" id="t-hero-btn1">Հաշվել արժեքը</a>
+      <button type="button" class="btn-outline-light" onclick="sendWhatsApp()" id="t-hero-btn2">WhatsApp (+374 77 715 166)</button>
+    </div>
+  </section>
+
   <!-- New Year Promo -->
-  <div class="promo-card">
+  <section class="promo-card">
     <div class="promo-badge" id="t-promo-badge">🎄 ԱՄԱՆՈՐՅԱ ՀԱՏՈՒԿ ԱՌԱՋԱՐԿ</div>
     <h2 id="t-promo-title">Բազմոց + 2 Բազկաթոռ = ՆՎԵՐ</h2>
     <p id="t-promo-desc">Պատվիրեք բազմոցի և 2 բազկաթոռի քիմմաքրում և ստացեք մինչև 4 աթոռի կամ 1 գորգի (մինչև 4 քմ) մաքրում ԱՆՎՃԱՐ։</p>
-    <button class="promo-btn" id="t-promo-btn" onclick="applyPromo()">Ընտրել Ամանորյա Փաթեթը (18,000 դր.)</button>
-  </div>
+    <button type="button" class="promo-btn" id="t-promo-btn" onclick="applyPromo()">Ընտրել Ամանորյա Փաթեթը (18,000 դր.)</button>
+  </section>
+
+  <!-- Services Overview -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title" id="t-srv-title">Մեր Ծառայությունները</h2>
+      <p class="section-sub" id="t-srv-sub">Հստակ և թափանցիկ գներ՝ առանց թաքնված վճարների</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-box">
+        <div class="service-icon">🛋️</div>
+        <h3 id="t-card-sofa">Բազմոցներ</h3>
+        <div class="service-price" id="t-cprice-sofa">10,000 դր.</div>
+        <p id="t-cdesc-sofa">Խորքային լվացում, բծերի ու հոտերի վերացում, գործվածքի թարմացում։</p>
+      </div>
+      <div class="service-box">
+        <div class="service-icon">🪑</div>
+        <h3 id="t-card-armchair">Բազկաթոռներ և Աթոռներ</h3>
+        <div class="service-price" id="t-cprice-chair">Բազկաթոռ՝ 4,000 դր. · Աթոռ՝ 700–1,000 դր.</div>
+        <p id="t-cdesc-chair">Խոհանոցային, գրասենյակային և փափուկ նստատեղերի մանրակրկիտ մաքրում։</p>
+      </div>
+      <div class="service-box">
+        <div class="service-icon">🛏️</div>
+        <h3 id="t-card-mattress">Ներքնակներ</h3>
+        <div class="service-price" id="t-cprice-mattress">սկսած 6,000 դր.-ից</div>
+        <p id="t-cdesc-mattress">Հիգիենիկ խորքային մաքրում՝ առողջ և հանգիստ քնի համար։</p>
+      </div>
+      <div class="service-box">
+        <div class="service-icon">🧶</div>
+        <h3 id="t-card-carpet">Գորգեր</h3>
+        <div class="service-price" id="t-cprice-carpet">1,000 – 1,200 դր. / քմ</div>
+        <p id="t-cdesc-carpet">Կուտակված փոշու և հետքերի հեռացում՝ ըստ ճշգրիտ քառակուսի մետրաժի։</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Velora -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title" id="t-why-title">Ինչու՞ ընտրել Velora Cleaning-ը</h2>
+    </div>
+    <div class="features-list">
+      <div class="feature-item">
+        <div class="feature-dot">✓</div>
+        <div>
+          <h4 id="t-f1-t">Անվտանգ բաղադրություն</h4>
+          <p id="t-f1-d">Հարմար է երեխաներով և կենդանիներով ընտանիքների համար։</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot">✓</div>
+        <div>
+          <h4 id="t-f2-t">Խորքային մաքրում</h4>
+          <p id="t-f2-d">Մաքրում ենք ոչ միայն երեսը, այլև խորքային շերտերը։</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot">✓</div>
+        <div>
+          <h4 id="t-f3-t">Հարմար ժամանակացույց</h4>
+          <p id="t-f3-d">Աշխատում ենք ձեզ հարմար օրերին ու ժամերին։</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot">✓</div>
+        <div>
+          <h4 id="t-f4-t">Ազնիվ մոտեցում</h4>
+          <p id="t-f4-d">Գնահատում ենք յուրաքանչյուր իրի վիճակը տեղում։</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section>
+    <div class="section-header">
+      <h2 class="section-title" id="t-how-title">Ինչպե՞ս է անցնում պատվերը</h2>
+    </div>
+    <div class="steps-card">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div>
+          <strong id="t-st1-t">Հաշվեք կամ ընտրեք փաթեթը</strong>
+          <span id="t-st1-d">Նշեք անհրաժեշտ կահույքի կամ գորգի քանակը ներքևի հաշվիչում։</span>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div>
+          <strong id="t-st2-t">Ուղարկեք հայտը WhatsApp-ով</strong>
+          <span id="t-st2-d">Հաստատենք հարմար օրը, ժամը և հասցեն։</span>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div>
+          <strong id="t-st3-t">Ստացեք թարմ ու մաքուր արդյունք</strong>
+          <span id="t-st3-d">Կատարում ենք մաքրումը տեղում՝ բարձր որակով։</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Calculator -->
-  <h3 class="section-title" id="t-calc-title">Ծառայություններ և Գների Հաշվիչ</h3>
-  <div class="calc-card">
-    <div class="service-row">
-      <div class="service-info">
-        <h4 id="t-s-sofa">Բազմոց</h4>
-        <span id="t-p-sofa">10,000 դր.</span>
+  <section id="calculator-section">
+    <div class="section-header">
+      <h2 class="section-title" id="t-calc-title">Արժեքի Հաշվիչ և Պատվեր</h2>
+      <p class="section-sub" id="t-calc-sub">Ընտրեք քանակը և մեկ սեղմումով ուղարկեք պատվերը</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-item-row">
+        <div class="calc-info">
+          <h4 id="t-s-sofa">Բազմոց</h4>
+          <span id="t-p-sofa">10,000 դր.</span>
+        </div>
+        <div class="counter">
+          <button type="button" onclick="updateQty('sofa', -1)">-</button>
+          <span id="qty-sofa">0</span>
+          <button type="button" onclick="updateQty('sofa', 1)">+</button>
+        </div>
       </div>
-      <div class="counter">
-        <button onclick="updateQty('sofa', -1)">-</button>
-        <span id="qty-sofa">0</span>
-        <button onclick="updateQty('sofa', 1)">+</button>
+
+      <div class="calc-item-row">
+        <div class="calc-info">
+          <h4 id="t-s-armchair">Բազկաթոռ</h4>
+          <span id="t-p-armchair">4,000 դր.</span>
+        </div>
+        <div class="counter">
+          <button type="button" onclick="updateQty('armchair', -1)">-</button>
+          <span id="qty-armchair">0</span>
+          <button type="button" onclick="updateQty('armchair', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="calc-item-row">
+        <div class="calc-info">
+          <h4 id="t-s-chair">Աթոռ</h4>
+          <span id="t-p-chair">700 – 1,000 դր.</span>
+        </div>
+        <div class="counter">
+          <button type="button" onclick="updateQty('chair', -1)">-</button>
+          <span id="qty-chair">0</span>
+          <button type="button" onclick="updateQty('chair', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="calc-item-row">
+        <div class="calc-info">
+          <h4 id="t-s-mattress">Ներքնակ</h4>
+          <span id="t-p-mattress">սկսած 6,000 դր.-ից</span>
+        </div>
+        <div class="counter">
+          <button type="button" onclick="updateQty('mattress', -1)">-</button>
+          <span id="qty-mattress">0</span>
+          <button type="button" onclick="updateQty('mattress', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="calc-item-row">
+        <div class="calc-info">
+          <h4 id="t-s-carpet">Գորգ (քառ. մետր)</h4>
+          <span id="t-p-carpet">1,000 – 1,200 դր. / քմ</span>
+        </div>
+        <div class="counter">
+          <button type="button" onclick="updateQty('carpet', -1)">-</button>
+          <span id="qty-carpet">0</span>
+          <button type="button" onclick="updateQty('carpet', 1)">+</button>
+        </div>
+      </div>
+
+      <div class="total-box">
+        <span class="total-label" id="t-total-label">Մոտավոր արժեքը՝</span>
+        <span class="total-price" id="total-display">0 դր.</span>
       </div>
     </div>
 
-    <div class="service-row">
-      <div class="service-info">
-        <h4 id="t-s-armchair">Բազկաթոռ</h4>
-        <span id="t-p-armchair">4,000 դր.</span>
+    <!-- Order Details -->
+    <div class="order-form">
+      <div class="input-group">
+        <label id="t-lbl-address">Հասցե (Երևան և մարզեր)</label>
+        <input type="text" id="inp-address" placeholder="Օր.՝ Կոմիտաս 15" />
       </div>
-      <div class="counter">
-        <button onclick="updateQty('armchair', -1)">-</button>
-        <span id="qty-armchair">0</span>
-        <button onclick="updateQty('armchair', 1)">+</button>
+      <div class="input-group">
+        <label id="t-lbl-phone">Ձեր հեռախոսահամարը</label>
+        <input type="tel" id="inp-phone" placeholder="09X XX XX XX" />
       </div>
+      <button type="button" class="whatsapp-btn" onclick="sendWhatsApp()">
+        <span>💬</span>
+        <span id="t-wa-btn">Ուղարկել պատվերը WhatsApp-ով</span>
+      </button>
     </div>
+  </section>
 
-    <div class="service-row">
-      <div class="service-info">
-        <h4 id="t-s-chair">Աթոռ</h4>
-        <span id="t-p-chair">700 – 1,000 դր.</span>
-      </div>
-      <div class="counter">
-        <button onclick="updateQty('chair', -1)">-</button>
-        <span id="qty-chair">0</span>
-        <button onclick="updateQty('chair', 1)">+</button>
-      </div>
-    </div>
-
-    <div class="service-row">
-      <div class="service-info">
-        <h4 id="t-s-mattress">Ներքնակ</h4>
-        <span id="t-p-mattress">սկսած 6,000 դր.-ից</span>
-      </div>
-      <div class="counter">
-        <button onclick="updateQty('mattress', -1)">-</button>
-        <span id="qty-mattress">0</span>
-        <button onclick="updateQty('mattress', 1)">+</button>
-      </div>
-    </div>
-
-    <div class="service-row">
-      <div class="service-info">
-        <h4 id="t-s-carpet">Գորգ (քառ. մետր)</h4>
-        <span id="t-p-carpet">1,000 – 1,200 դր. / քմ</span>
-      </div>
-      <div class="counter">
-        <button onclick="updateQty('carpet', -1)">-</button>
-        <span id="qty-carpet">0</span>
-        <button onclick="updateQty('carpet', 1)">+</button>
-      </div>
-    </div>
-
-    <div class="total-box">
-      <span class="total-label" id="t-total-label">Մոտավոր արժեքը՝</span>
-      <span class="total-price" id="total-display">0 դր.</span>
-    </div>
-  </div>
-
-  <!-- Order Details -->
-  <div class="order-form">
-    <div class="input-group">
-      <label id="t-lbl-address">Հասցե (Երևան և մարզեր)</label>
-      <input type="text" id="inp-address" placeholder="Օր.՝ Կոմիտաս 15" />
-    </div>
-    <div class="input-group">
-      <label id="t-lbl-phone">Ձեր հեռախոսահամարը</label>
-      <input type="tel" id="inp-phone" placeholder="09X XX XX XX" />
-    </div>
-    <button class="whatsapp-btn" onclick="sendWhatsApp()">
-      <span id="t-wa-btn">Պատվիրել WhatsApp-ով</span>
-    </button>
-    <p class="note" id="t-note">Աշխատում ենք Երևանում և հարակից մարզերում</p>
-  </div>
+  <footer>
+    <strong>VELORA CLEANING</strong><br />
+    <span id="t-footer-area">Փափուկ կահույքի և գորգերի քիմմաքրում · Երևան և մարզեր</span><br />
+    WhatsApp: +374 77 715 166
+  </footer>
 </div>
 
 <script>
@@ -322,13 +599,34 @@
 
   const i18n = {
     hy: {
-      installText: "Ներբեռնեք Velora հավելվածը հեռախոսի մեջ",
+      installText: "Ավելացրեք Velora հավելվածը էկրանին",
       installBtn: "Տեղադրել",
+      heroTag: "✦ Երևան և հարակից մարզեր",
+      heroTitle: "Փափուկ կահույքի և գորգերի խորքային քիմմաքրում՝ ձեր տանը",
+      heroDesc: "Հեռացնում ենք բարդ հետքերը, տհաճ հոտերն ու փոշու տզերը՝ պահպանելով կտորի գույնն ու փափկությունը։ Պրոֆեսիոնալ սարքավորումներ և անվտանգ միջոցներ։",
+      heroBtn1: "Հաշվել արժեքը",
+      heroBtn2: "WhatsApp (+374 77 715 166)",
       promoBadge: "🎄 ԱՄԱՆՈՐՅԱ ՀԱՏՈՒԿ ԱՌԱՋԱՐԿ",
       promoTitle: "Բազմոց + 2 Բազկաթոռ = ՆՎԵՐ",
       promoDesc: "Պատվիրեք բազմոցի և 2 բազկաթոռի քիմմաքրում և ստացեք մինչև 4 աթոռի կամ 1 գորգի (մինչև 4 քմ) մաքրում ԱՆՎՃԱՐ։",
       promoBtn: "Ընտրել Ամանորյա Փաթեթը (18,000 դր.)",
-      calcTitle: "Ծառայություններ և Գների Հաշվիչ",
+      srvTitle: "Մեր Ծառայությունները",
+      srvSub: "Հստակ և թափանցիկ գներ՝ առանց թաքնված վճարների",
+      cardSofa: "Բազմոցներ", cpriceSofa: "10,000 դր.", cdescSofa: "Խորքային լվացում, բծերի ու հոտերի վերացում, գործվածքի թարմացում։",
+      cardArmchair: "Բազկաթոռներ և Աթոռներ", cpriceChair: "Բազկաթոռ՝ 4,000 դր. · Աթոռ՝ 700–1,000 դր.", cdescChair: "Խոհանոցային, գրասենյակային և փափուկ նստատեղերի մանրակրկիտ մաքրում։",
+      cardMattress: "Ներքնակներ", cpriceMattress: "սկսած 6,000 դր.-ից", cdescMattress: "Հիգիենիկ խորքային մաքրում՝ առողջ և հանգիստ քնի համար։",
+      cardCarpet: "Գորգեր", cpriceCarpet: "1,000 – 1,200 դր. / քմ", cdescCarpet: "Կուտակված փոշու և հետքերի հեռացում՝ ըստ ճշգրիտ քառակուսի մետրաժի։",
+      whyTitle: "Ինչու՞ ընտրել Velora Cleaning-ը",
+      f1t: "Անվտանգ բաղադրություն", f1d: "Հարմար է երեխաներով և կենդանիներով ընտանիքների համար։",
+      f2t: "Խորքային մաքրում", f2d: "Մաքրում ենք ոչ միայն երեսը, այլև խորքային շերտերը։",
+      f3t: "Հարմար ժամանակացույց", f3d: "Աշխատում ենք ձեզ հարմար օրերին ու ժամերին։",
+      f4t: "Ազնիվ մոտեցում", f4d: "Գնահատում ենք յուրաքանչյուր իրի վիճակը տեղում։",
+      howTitle: "Ինչպե՞ս է անցնում պատվերը",
+      st1t: "Հաշվեք կամ ընտրեք փաթեթը", st1d: "Նշեք անհրաժեշտ կահույքի կամ գորգի քանակը ներքևի հաշվիչում։",
+      st2t: "Ուղարկեք հայտը WhatsApp-ով", st2d: "Հաստատենք հարմար օրը, ժամը և հասցեն։",
+      st3t: "Ստացեք թարմ ու մաքուր արդյունք", st3d: "Կատարում ենք մաքրումը տեղում՝ բարձր որակով։",
+      calcTitle: "Արժեքի Հաշվիչ և Պատվեր",
+      calcSub: "Ընտրեք քանակը և մեկ սեղմումով ուղարկեք պատվերը",
       sofa: "Բազմոց", pSofa: "10,000 դր.",
       armchair: "Բազկաթոռ", pArmchair: "4,000 դր.",
       chair: "Աթոռ", pChair: "700 – 1,000 դր.",
@@ -337,19 +635,41 @@
       totalLabel: "Մոտավոր արժեքը՝",
       lblAddress: "Հասցե (Երևան և մարզեր)",
       lblPhone: "Ձեր հեռախոսահամարը",
-      waBtn: "Պատվիրել WhatsApp-ով",
-      note: "Աշխատում ենք Երևանում և հարակից մարզերում",
+      waBtn: "Ուղարկել պատվերը WhatsApp-ով",
+      footerArea: "Փափուկ կահույքի և գորգերի քիմմաքրում · Երևան և մարզեր",
       currency: "դր.",
-      from: "սկսած "
+      from: "սկսած ",
+      giftTag: "ՆՎԵՐ"
     },
     ru: {
-      installText: "Установите приложение Velora на телефон",
+      installText: "Добавьте приложение Velora на экран",
       installBtn: "Установить",
+      heroTag: "✦ Ереван и близлежащие регионы",
+      heroTitle: "Глубокая химчистка мягкой мебели и ковров на дому",
+      heroDesc: "Удаляем сложные пятна, неприятные запахи и пылевых клещей, сохраняя цвет и мягкость ткани. Профессиональное оборудование и безопасные средства.",
+      heroBtn1: "Рассчитать стоимость",
+      heroBtn2: "WhatsApp (+374 77 715 166)",
       promoBadge: "🎄 НОВОГОДНЕЕ СПЕЦПРЕДЛОЖЕНИЕ",
       promoTitle: "Диван + 2 Кресла = ПОДАРОК",
       promoDesc: "Закажите химчистку дивана и 2 кресел и получите чистку до 4 стульев или 1 ковра (до 4 кв.м) БЕСПЛАТНО.",
       promoBtn: "Выбрать Новогодний Пакет (18,000 драм)",
-      calcTitle: "Услуги и Калькулятор Цен",
+      srvTitle: "Наши Услуги",
+      srvSub: "Четкие и прозрачные цены без скрытых доплат",
+      cardSofa: "Диваны", cpriceSofa: "10,000 драм", cdescSofa: "Глубокая чистка, удаление пятен и запахов, освежение обивки.",
+      cardArmchair: "Кресла и Стулья", cpriceChair: "Кресло: 4,000 драм · Стул: 700–1,000 драм", cdescChair: "Бережная и тщательная чистка кухонных, офисных и мягких сидений.",
+      cardMattress: "Матрасы", cpriceMattress: "от 6,000 драм", cdescMattress: "Гигиеническая глубокая чистка для здорового и свежего сна.",
+      cardCarpet: "Ковры", cpriceCarpet: "1,000 – 1,200 драм / кв.м", cdescCarpet: "Удаление накопившейся пыли и загрязнений по точному метражу.",
+      whyTitle: "Почему выбирают Velora Cleaning",
+      f1t: "Безопасные составы", f1d: "Подходят для домов с детьми и домашними животными.",
+      f2t: "Глубокая очистка", f2d: "Очищаем не только поверхность, но и внутренние слои.",
+      f3t: "Удобное время", f3d: "Подстраиваемся под ваш график и удобный день.",
+      f4t: "Честный подход", f4d: "Оцениваем состояние каждого изделия на месте.",
+      howTitle: "Как проходит заказ",
+      st1t: "Рассчитайте или выберите пакет", st1d: "Укажите количество мебели или ковров в калькуляторе ниже.",
+      st2t: "Отправьте заявку в WhatsApp", st2d: "Согласуем удобное время, день и адрес.",
+      st3t: "Получите свежий результат", st3d: "Выполняем чистку на месте с высоким качеством.",
+      calcTitle: "Калькулятор и Заказ",
+      calcSub: "Выберите количество и отправьте заказ в один клик",
       sofa: "Диван", pSofa: "10,000 драм",
       armchair: "Кресло", pArmchair: "4,000 драм",
       chair: "Стул", pChair: "700 – 1,000 драм",
@@ -358,19 +678,41 @@
       totalLabel: "Примерная стоимость:",
       lblAddress: "Адрес (Ереван и регионы)",
       lblPhone: "Ваш номер телефона",
-      waBtn: "Заказать через WhatsApp",
-      note: "Работаем в Ереване и близлежащих регионах",
+      waBtn: "Отправить заказ в WhatsApp",
+      footerArea: "Химчистка мягкой мебели и ковров · Ереван и регионы",
       currency: "драм",
-      from: "от "
+      from: "от ",
+      giftTag: "ПОДАРОК"
     },
     en: {
-      installText: "Install Velora App on your phone",
+      installText: "Add Velora App to your home screen",
       installBtn: "Install",
+      heroTag: "✦ Yerevan & Surrounding Regions",
+      heroTitle: "Deep Dry Cleaning for Upholstery & Carpets at Home",
+      heroDesc: "We remove tough stains, odors, and dust mites while preserving fabric color and softness. Professional equipment and safe solutions.",
+      heroBtn1: "Calculate Price",
+      heroBtn2: "WhatsApp (+374 77 715 166)",
       promoBadge: "🎄 NEW YEAR SPECIAL OFFER",
       promoTitle: "Sofa + 2 Armchairs = FREE GIFT",
       promoDesc: "Order dry cleaning for a sofa and 2 armchairs and get cleaning for up to 4 chairs or 1 carpet (up to 4 sq.m) FREE.",
       promoBtn: "Select New Year Package (18,000 AMD)",
-      calcTitle: "Services & Price Calculator",
+      srvTitle: "Our Services",
+      srvSub: "Clear and transparent pricing with no hidden fees",
+      cardSofa: "Sofas", cpriceSofa: "10,000 AMD", cdescSofa: "Deep extraction cleaning, stain & odor removal, fabric refresh.",
+      cardArmchair: "Armchairs & Chairs", cpriceChair: "Armchair: 4,000 AMD · Chair: 700–1,000 AMD", cdescChair: "Detailed cleaning for dining, office, and upholstered seating.",
+      cardMattress: "Mattresses", cpriceMattress: "from 6,000 AMD", cdescMattress: "Hygienic deep cleaning for a fresh and healthy sleep.",
+      cardCarpet: "Carpets", cpriceCarpet: "1,000 – 1,200 AMD / sq.m", cdescCarpet: "Removal of trapped dust and marks based on exact square meters.",
+      whyTitle: "Why Choose Velora Cleaning",
+      f1t: "Safe Solutions", f1d: "Suitable for homes with children and pets.",
+      f2t: "Deep Cleaning", f2d: "Cleans beyond the surface into the fabric layers.",
+      f3t: "Flexible Scheduling", f3d: "We work at a day and time convenient for you.",
+      f4t: "Honest Service", f4d: "We assess each item's condition accurately on site.",
+      howTitle: "How Ordering Works",
+      st1t: "Calculate or Pick a Package", st1d: "Select quantities in the calculator below.",
+      st2t: "Send Request via WhatsApp", st2d: "We confirm the date, time, and address.",
+      st3t: "Enjoy Fresh Results", st3d: "Completed on location to high standards.",
+      calcTitle: "Price Calculator & Order",
+      calcSub: "Select quantities and send your order in one click",
       sofa: "Sofa", pSofa: "10,000 AMD",
       armchair: "Armchair", pArmchair: "4,000 AMD",
       chair: "Chair", pChair: "700 – 1,000 AMD",
@@ -379,10 +721,11 @@
       totalLabel: "Estimated Total:",
       lblAddress: "Address (Yerevan & Regions)",
       lblPhone: "Your Phone Number",
-      waBtn: "Order via WhatsApp",
-      note: "Serving Yerevan and surrounding regions",
+      waBtn: "Send Order via WhatsApp",
+      footerArea: "Upholstery & Carpet Dry Cleaning · Yerevan & Regions",
       currency: "AMD",
-      from: "from "
+      from: "from ",
+      giftTag: "GIFT"
     }
   };
 
@@ -394,11 +737,47 @@
     const t = i18n[lang];
     document.getElementById('t-install-text').textContent = t.installText;
     document.getElementById('installBtn').textContent = t.installBtn;
+    document.getElementById('t-hero-tag').textContent = t.heroTag;
+    document.getElementById('t-hero-title').textContent = t.heroTitle;
+    document.getElementById('t-hero-desc').textContent = t.heroDesc;
+    document.getElementById('t-hero-btn1').textContent = t.heroBtn1;
+    document.getElementById('t-hero-btn2').textContent = t.heroBtn2;
     document.getElementById('t-promo-badge').textContent = t.promoBadge;
     document.getElementById('t-promo-title').textContent = t.promoTitle;
     document.getElementById('t-promo-desc').textContent = t.promoDesc;
     document.getElementById('t-promo-btn').textContent = t.promoBtn;
+    document.getElementById('t-srv-title').textContent = t.srvTitle;
+    document.getElementById('t-srv-sub').textContent = t.srvSub;
+    document.getElementById('t-card-sofa').textContent = t.cardSofa;
+    document.getElementById('t-cprice-sofa').textContent = t.cpriceSofa;
+    document.getElementById('t-cdesc-sofa').textContent = t.cdescSofa;
+    document.getElementById('t-card-armchair').textContent = t.cardArmchair;
+    document.getElementById('t-cprice-chair').textContent = t.cpriceChair;
+    document.getElementById('t-cdesc-chair').textContent = t.cdescChair;
+    document.getElementById('t-card-mattress').textContent = t.cardMattress;
+    document.getElementById('t-cprice-mattress').textContent = t.cpriceMattress;
+    document.getElementById('t-cdesc-mattress').textContent = t.cdescMattress;
+    document.getElementById('t-card-carpet').textContent = t.cardCarpet;
+    document.getElementById('t-cprice-carpet').textContent = t.cpriceCarpet;
+    document.getElementById('t-cdesc-carpet').textContent = t.cdescCarpet;
+    document.getElementById('t-why-title').textContent = t.whyTitle;
+    document.getElementById('t-f1-t').textContent = t.f1t;
+    document.getElementById('t-f1-d').textContent = t.f1d;
+    document.getElementById('t-f2-t').textContent = t.f2t;
+    document.getElementById('t-f2-d').textContent = t.f2d;
+    document.getElementById('t-f3-t').textContent = t.f3t;
+    document.getElementById('t-f3-d').textContent = t.f3d;
+    document.getElementById('t-f4-t').textContent = t.f4t;
+    document.getElementById('t-f4-d').textContent = t.f4d;
+    document.getElementById('t-how-title').textContent = t.howTitle;
+    document.getElementById('t-st1-t').textContent = t.st1t;
+    document.getElementById('t-st1-d').textContent = t.st1d;
+    document.getElementById('t-st2-t').textContent = t.st2t;
+    document.getElementById('t-st2-d').textContent = t.st2d;
+    document.getElementById('t-st3-t').textContent = t.st3t;
+    document.getElementById('t-st3-d').textContent = t.st3d;
     document.getElementById('t-calc-title').textContent = t.calcTitle;
+    document.getElementById('t-calc-sub').textContent = t.calcSub;
     document.getElementById('t-s-sofa').textContent = t.sofa;
     document.getElementById('t-p-sofa').textContent = t.pSofa;
     document.getElementById('t-s-armchair').textContent = t.armchair;
@@ -413,7 +792,7 @@
     document.getElementById('t-lbl-address').textContent = t.lblAddress;
     document.getElementById('t-lbl-phone').textContent = t.lblPhone;
     document.getElementById('t-wa-btn').textContent = t.waBtn;
-    document.getElementById('t-note').textContent = t.note;
+    document.getElementById('t-footer-area').textContent = t.footerArea;
     calculate();
   }
 
@@ -433,13 +812,14 @@
     qty.carpet = 0;
     Object.keys(qty).forEach(k => document.getElementById('qty-' + k).textContent = qty[k]);
     calculate();
+    document.getElementById('calculator-section').scrollIntoView({ behavior: 'smooth' });
     document.getElementById('inp-address').focus();
   }
 
   function calculate() {
     const t = i18n[currentLang];
     if (promoApplied) {
-      document.getElementById('total-display').textContent = `18,000 ${t.currency} (+ ՆՎԵՐ)`;
+      document.getElementById('total-display').textContent = `18,000 ${t.currency} (+ ${t.giftTag})`;
       return;
     }
     let minSum = 0;
@@ -474,7 +854,9 @@
       if (qty.mattress > 0) lines.push(`• Ներքնակ: ${qty.mattress} հատ`);
       if (qty.carpet > 0) lines.push(`• Գորգ: ${qty.carpet} քմ`);
     }
-    lines.push(`💰 Արժեքը՝ ${totalText}`);
+    if (totalText && !totalText.startsWith("0 ")) {
+      lines.push(`💰 Արժեքը՝ ${totalText}`);
+    }
     if (address) lines.push(`📍 Հասցե՝ ${address}`);
     if (clientPhone) lines.push(`📞 Հեռախոս՝ ${clientPhone}`);
 
@@ -482,7 +864,6 @@
     window.open(url, '_blank');
   }
 
-  // PWA Service Worker & Install Prompt
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('service-worker.js');
   }
